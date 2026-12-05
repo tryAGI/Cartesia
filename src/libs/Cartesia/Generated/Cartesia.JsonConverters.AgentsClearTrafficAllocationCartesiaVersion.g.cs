@@ -1,0 +1,53 @@
+#nullable enable
+
+namespace Cartesia.JsonConverters
+{
+    /// <inheritdoc />
+    public sealed class AgentsClearTrafficAllocationCartesiaVersionJsonConverter : global::System.Text.Json.Serialization.JsonConverter<global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion>
+    {
+        /// <inheritdoc />
+        public override global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion Read(
+            ref global::System.Text.Json.Utf8JsonReader reader,
+            global::System.Type typeToConvert,
+            global::System.Text.Json.JsonSerializerOptions options)
+        {
+            switch (reader.TokenType)
+            {
+                case global::System.Text.Json.JsonTokenType.String:
+                {
+                    var stringValue = reader.GetString();
+                    if (stringValue != null)
+                    {
+                        return global::Cartesia.AgentsClearTrafficAllocationCartesiaVersionExtensions.ToEnum(stringValue) ?? default;
+                    }
+
+                    break;
+                }
+                case global::System.Text.Json.JsonTokenType.Number:
+                {
+                    var numValue = reader.GetInt32();
+                    return (global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion)numValue;
+                }
+                case global::System.Text.Json.JsonTokenType.Null:
+                {
+                    return default(global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion);
+                }
+                default:
+                    throw new global::System.ArgumentOutOfRangeException(nameof(reader));
+            }
+
+            return default;
+        }
+
+        /// <inheritdoc />
+        public override void Write(
+            global::System.Text.Json.Utf8JsonWriter writer,
+            global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion value,
+            global::System.Text.Json.JsonSerializerOptions options)
+        {
+            writer = writer ?? throw new global::System.ArgumentNullException(nameof(writer));
+
+            writer.WriteStringValue(global::Cartesia.AgentsClearTrafficAllocationCartesiaVersionExtensions.ToValueString(value));
+        }
+    }
+}
