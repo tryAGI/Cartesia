@@ -23,7 +23,7 @@ namespace Cartesia
         public required bool IsOwner { get; set; }
 
         /// <summary>
-        /// Status of the voice. Only active voices are returned in [List Voices](/api-reference/voices/list) by default unless `include_archived=true`.
+        /// Status of the voice.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Cartesia.JsonConverters.VoiceStatusJsonConverter))]
@@ -134,7 +134,7 @@ namespace Cartesia
         /// Whether your organization owns the voice.
         /// </param>
         /// <param name="status">
-        /// Status of the voice. Only active voices are returned in [List Voices](/api-reference/voices/list) by default unless `include_archived=true`.
+        /// Status of the voice.
         /// </param>
         /// <param name="access">
         /// Who can use the resource. `private` means only the owner can use the resource. `public` means everyone can use the resource.
