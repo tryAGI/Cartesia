@@ -23,10 +23,29 @@ namespace Cartesia
         public global::Cartesia.ManagedAgentDynamicVariablePlaceholdersV1? DynamicVariablePlaceholders { get; set; }
 
         /// <summary>
+        /// ID of the agent's [post-call webhook](/agents/webhooks). It receives `call_ended` after each call, or the legacy events if it's a legacy webhook. `null` sends none
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("event_webhook_id")]
+        public string? EventWebhookId { get; set; }
+
+        /// <summary>
+        /// ID of the [pre-call webhook](/agents/webhooks#pre-call-webhooks) that supplies dynamic variables before each inbound phone call, and before outbound calls that supply none. It must be created with `POST /v1/agents/webhooks`; a legacy webhook returns a `400` with `error_code` `webhook_legacy_unsupported`
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("initiation_webhook_id")]
+        public string? InitiationWebhookId { get; set; }
+
+        /// <summary>
         /// Message the agent says when the conversation begins. Set to `null` to wait for the user to speak first.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("initial_message")]
         public string? InitialMessage { get; set; }
+
+        /// <summary>
+        /// Controls how the agent handles interruptions while `initial_message` plays. `allow` lets the caller interrupt it, `ignore` plays it in full and adds what the caller says meanwhile to the LLM context without answering it, and `respond_after` plays it in full, then replies. Defaults to `allow`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("initial_message_interruptions")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Cartesia.JsonConverters.ManagedAgentInitialMessageInterruptionsV1JsonConverter))]
+        public global::Cartesia.ManagedAgentInitialMessageInterruptionsV1? InitialMessageInterruptions { get; set; }
 
         /// <summary>
         /// Instructions that define the agent's behavior. Supports dynamic variables such as `{{name}}`.
@@ -99,8 +118,17 @@ namespace Cartesia
         /// Replaces saved samples on update. Omit to keep them, or send `{}` to clear them.<br/>
         /// Variable names are case-sensitive, up to 64 characters, and use letters, digits, or underscores. Start with a letter or underscore; `system__` and `secret__` prefixes are reserved. Limited to 16 KiB of UTF-8 JSON.
         /// </param>
+        /// <param name="eventWebhookId">
+        /// ID of the agent's [post-call webhook](/agents/webhooks). It receives `call_ended` after each call, or the legacy events if it's a legacy webhook. `null` sends none
+        /// </param>
+        /// <param name="initiationWebhookId">
+        /// ID of the [pre-call webhook](/agents/webhooks#pre-call-webhooks) that supplies dynamic variables before each inbound phone call, and before outbound calls that supply none. It must be created with `POST /v1/agents/webhooks`; a legacy webhook returns a `400` with `error_code` `webhook_legacy_unsupported`
+        /// </param>
         /// <param name="initialMessage">
         /// Message the agent says when the conversation begins. Set to `null` to wait for the user to speak first.
+        /// </param>
+        /// <param name="initialMessageInterruptions">
+        /// Controls how the agent handles interruptions while `initial_message` plays. `allow` lets the caller interrupt it, `ignore` plays it in full and adds what the caller says meanwhile to the LLM context without answering it, and `respond_after` plays it in full, then replies. Defaults to `allow`.
         /// </param>
         /// <param name="instructions">
         /// Instructions that define the agent's behavior. Supports dynamic variables such as `{{name}}`.
@@ -130,7 +158,10 @@ namespace Cartesia
         public UpdateManagedAgentV1RequestConfig(
             global::Cartesia.UpdateManagedAgentV1RequestConfigAudio? audio,
             global::Cartesia.ManagedAgentDynamicVariablePlaceholdersV1? dynamicVariablePlaceholders,
+            string? eventWebhookId,
+            string? initiationWebhookId,
             string? initialMessage,
+            global::Cartesia.ManagedAgentInitialMessageInterruptionsV1? initialMessageInterruptions,
             string? instructions,
             global::Cartesia.UpdateManagedAgentV1RequestConfigLanguage? language,
             global::Cartesia.UpdateManagedAgentV1RequestConfigModel? model,
@@ -143,7 +174,10 @@ namespace Cartesia
         {
             this.Audio = audio;
             this.DynamicVariablePlaceholders = dynamicVariablePlaceholders;
+            this.EventWebhookId = eventWebhookId;
+            this.InitiationWebhookId = initiationWebhookId;
             this.InitialMessage = initialMessage;
+            this.InitialMessageInterruptions = initialMessageInterruptions;
             this.Instructions = instructions;
             this.Language = language;
             this.Model = model;

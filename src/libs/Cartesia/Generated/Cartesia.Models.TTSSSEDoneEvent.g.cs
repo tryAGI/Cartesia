@@ -37,6 +37,12 @@ namespace Cartesia
         public required int StatusCode { get; set; }
 
         /// <summary>
+        /// An opaque continuation token. This field is optional even when requested. Pass it as `history` in the next SSE request to carry forward the available speech history.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("history")]
+        public string? History { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -55,6 +61,9 @@ namespace Cartesia
         /// Event type identifier.
         /// </param>
         /// <param name="contextId"></param>
+        /// <param name="history">
+        /// An opaque continuation token. This field is optional even when requested. Pass it as `history` in the next SSE request to carry forward the available speech history.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -62,12 +71,14 @@ namespace Cartesia
             bool done,
             int statusCode,
             global::Cartesia.TTSSSEDoneEventType type,
-            string? contextId)
+            string? contextId,
+            string? history)
         {
             this.Type = type;
             this.Done = done;
             this.ContextId = contextId;
             this.StatusCode = statusCode;
+            this.History = history;
         }
 
         /// <summary>
