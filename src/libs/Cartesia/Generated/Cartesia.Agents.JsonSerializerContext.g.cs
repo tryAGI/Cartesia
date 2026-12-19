@@ -9,6 +9,8 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
         DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
     )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.NullableManagedAgentLanguageOrLocale), TypeInfoPropertyName = "NullableManagedAgentLanguageOrLocale_Cartesia_NullableManagedAgentLanguageOrLocale")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentLanguageOrLocale?), TypeInfoPropertyName = "NullableManagedAgentLanguageOrLocale_Cartesia_ManagedAgentLanguageOrLocale")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, object>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<object>), TypeInfoPropertyName = "SystemCollectionsGeneric_ObjectList")]
@@ -17,9 +19,10 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(double))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(double))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.Emotion), TypeInfoPropertyName = "Emotion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1Request))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfig))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigAudio))]
@@ -28,10 +31,15 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigAudioOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigAudioOutputBackgroundSound))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentDynamicVariablePlaceholdersV1))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentInitialMessageInterruptionsV1), TypeInfoPropertyName = "ManagedAgentInitialMessageInterruptionsV12")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigLanguage))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentPrimaryLanguageV1), TypeInfoPropertyName = "ManagedAgentPrimaryLanguageV12")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.ManagedAgentLanguageOrLocale>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentLanguageOrLocale), TypeInfoPropertyName = "ManagedAgentLanguageOrLocale2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Cartesia.ManagedAgentLanguagePresetsV1>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentLanguagePresetsV1))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigModel))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentFallbackStrategyV1), TypeInfoPropertyName = "ManagedAgentFallbackStrategyV12")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentCustomLlmV1))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemTools))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsEndCall))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsEndCallPreToolSpeech), TypeInfoPropertyName = "CreateManagedAgentV1RequestConfigSystemToolsEndCallPreToolSpeech2")]
@@ -41,6 +49,10 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSkipTurnPreToolSpeech), TypeInfoPropertyName = "CreateManagedAgentV1RequestConfigSystemToolsSkipTurnPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsVoicemailDetection))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech), TypeInfoPropertyName = "CreateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatim))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions), TypeInfoPropertyName = "CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimMessage>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimMessage))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumber))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech), TypeInfoPropertyName = "CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransfer>))]
@@ -53,39 +65,66 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentV1))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentV1Version))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.PublicErrorResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AnyOf<string, double?, bool?>), TypeInfoPropertyName = "AnyOfStringDoubleBoolean2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.NullableManagedAgentLanguageOrLocaleEnum), TypeInfoPropertyName = "NullableManagedAgentLanguageOrLocaleEnum2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentNormalization), TypeInfoPropertyName = "ManagedAgentNormalization2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentFallbackStrategyV1Auto))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentFallbackStrategyV1AutoType), TypeInfoPropertyName = "ManagedAgentFallbackStrategyV1AutoType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentFallbackStrategyV1Explicit))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentFallbackStrategyV1ExplicitType), TypeInfoPropertyName = "ManagedAgentFallbackStrategyV1ExplicitType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthentication), TypeInfoPropertyName = "WebhookAuthentication2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AnyOf<string, global::Cartesia.WebhookSecret>), TypeInfoPropertyName = "AnyOfStringWebhookSecret2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookSecret))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1Audio))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1AudioInput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1AudioInputNoiseSuppression), TypeInfoPropertyName = "ManagedAgentConfigV1AudioInputNoiseSuppression2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1AudioOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1AudioOutputBackgroundSound))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1Language))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Cartesia.ManagedAgentConfigV1LanguagePresets2>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1LanguagePresets2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1Model))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentCustomLlmResponseV1))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemTools))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsEndCall))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsEndCallPreToolSpeech), TypeInfoPropertyName = "ManagedAgentConfigV1SystemToolsEndCallPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSendDtmf))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSendDtmfPreToolSpeech), TypeInfoPropertyName = "ManagedAgentConfigV1SystemToolsSendDtmfPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSkipTurn))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSkipTurnPreToolSpeech), TypeInfoPropertyName = "ManagedAgentConfigV1SystemToolsSkipTurnPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsVoicemailDetection))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsVoicemailDetectionPreToolSpeech), TypeInfoPropertyName = "ManagedAgentConfigV1SystemToolsVoicemailDetectionPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSayVerbatim))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSayVerbatimInterruptions), TypeInfoPropertyName = "ManagedAgentConfigV1SystemToolsSayVerbatimInterruptions2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.ManagedAgentConfigV1SystemToolsSayVerbatimMessage>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSayVerbatimMessage))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumber))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberPreToolSpeech), TypeInfoPropertyName = "ManagedAgentConfigV1SystemToolsTransferToNumberPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberTransfer>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberTransfer))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberTransferDestination))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberTransferDestinationType), TypeInfoPropertyName = "ManagedAgentConfigV1SystemToolsTransferToNumberTransferDestinationType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1Turn))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1EndCall))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1EndCallPreToolSpeech), TypeInfoPropertyName = "ManagedAgentSystemToolsV1EndCallPreToolSpeech2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1SendDtmf))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1SendDtmfPreToolSpeech), TypeInfoPropertyName = "ManagedAgentSystemToolsV1SendDtmfPreToolSpeech2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1SkipTurn))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1SkipTurnPreToolSpeech), TypeInfoPropertyName = "ManagedAgentSystemToolsV1SkipTurnPreToolSpeech2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1VoicemailDetection))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1VoicemailDetectionPreToolSpeech), TypeInfoPropertyName = "ManagedAgentSystemToolsV1VoicemailDetectionPreToolSpeech2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumber))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberPreToolSpeech), TypeInfoPropertyName = "ManagedAgentSystemToolsV1TransferToNumberPreToolSpeech2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberTransfer>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberTransfer))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberTransferDestination))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberTransferDestinationType), TypeInfoPropertyName = "ManagedAgentSystemToolsV1TransferToNumberTransferDestinationType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationBasicAuth))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationBasicAuthMode), TypeInfoPropertyName = "WebhookAuthenticationBasicAuthMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationBearerToken))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationBearerTokenMode), TypeInfoPropertyName = "WebhookAuthenticationBearerTokenMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookSecretType), TypeInfoPropertyName = "WebhookSecretType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentPrimaryLanguageV1), TypeInfoPropertyName = "ManagedAgentPrimaryLanguageV12")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.LanguageOrLocale), TypeInfoPropertyName = "LanguageOrLocale2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationResponse), TypeInfoPropertyName = "WebhookAuthenticationResponse2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AnyOf<string, global::Cartesia.WebhookSecretResponse>), TypeInfoPropertyName = "AnyOfStringWebhookSecretResponse2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookSecretResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationResponseBasicAuth))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationResponseBasicAuthMode), TypeInfoPropertyName = "WebhookAuthenticationResponseBasicAuthMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationResponseBearerToken))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationResponseBearerTokenMode), TypeInfoPropertyName = "WebhookAuthenticationResponseBearerTokenMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookSecretResponseType), TypeInfoPropertyName = "WebhookSecretResponseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ListManagedAgentsV1Response))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.ManagedAgentSummaryV1>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSummaryV1))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.PublicErrorResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1Request))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfig))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigAudio))]
@@ -104,6 +143,10 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSkipTurnPreToolSpeech), TypeInfoPropertyName = "UpdateManagedAgentV1RequestConfigSystemToolsSkipTurnPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetection))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech), TypeInfoPropertyName = "UpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatim))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions), TypeInfoPropertyName = "UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimMessage>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimMessage))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumber))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech), TypeInfoPropertyName = "UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransfer>))]
@@ -114,6 +157,13 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ListManagedAgentVersionsV1Response))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.ManagedAgentVersionV1>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentVersionV1))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.TrafficAllocation))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.TrafficAllocationTarget>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.TrafficAllocationTarget))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.TrafficAllocationAssignmentStrategy), TypeInfoPropertyName = "TrafficAllocationAssignmentStrategy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ListTrafficAllocationsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.TrafficAllocation>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateTrafficAllocationRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ListManagedAgentModelsV1Response))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.ManagedAgentModelV1>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentModelV1))]
@@ -127,6 +177,7 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentTranscript))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.TelephonyParams))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentCallTelephonyAccountType), TypeInfoPropertyName = "AgentCallTelephonyAccountType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentCallAnalysis))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentCallStatus), TypeInfoPropertyName = "AgentCallStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.EndReason), TypeInfoPropertyName = "EndReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(float))]
@@ -151,6 +202,14 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentCallBatchRecipient))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ListAgentCallBatchesResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.AgentCallBatch>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateAgentWebSessionRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.OneOf<string, double?, bool?>), TypeInfoPropertyName = "OneOfStringDoubleBoolean2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentSessionConfig))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateAgentWebrtcSessionResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentSessionConfigLanguage))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentSessionConfigAudio))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentSessionConfigAudioOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateAgentWebsocketSessionResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ListMetricsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.Metric>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.Metric))]
@@ -179,6 +238,10 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.DeleteV1AgentsByAgentIdCartesiaVersion), TypeInfoPropertyName = "DeleteV1AgentsByAgentIdCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.GetV1AgentsByAgentIdVersionsCartesiaVersion), TypeInfoPropertyName = "GetV1AgentsByAgentIdVersionsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.GetV1AgentsByAgentIdVersionsByVersionIdCartesiaVersion), TypeInfoPropertyName = "GetV1AgentsByAgentIdVersionsByVersionIdCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsGetCurrentTrafficAllocationCartesiaVersion), TypeInfoPropertyName = "AgentsGetCurrentTrafficAllocationCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsUpdateTrafficAllocationCartesiaVersion), TypeInfoPropertyName = "AgentsUpdateTrafficAllocationCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion), TypeInfoPropertyName = "AgentsClearTrafficAllocationCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsListTrafficAllocationsCartesiaVersion), TypeInfoPropertyName = "AgentsListTrafficAllocationsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.GetV1AgentsModelsCartesiaVersion), TypeInfoPropertyName = "GetV1AgentsModelsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsListCallsCartesiaVersion), TypeInfoPropertyName = "AgentsListCallsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsCreateOutboundCallCartesiaVersion), TypeInfoPropertyName = "AgentsCreateOutboundCallCartesiaVersion2")]
@@ -191,6 +254,8 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsGetCallBatchCartesiaVersion), TypeInfoPropertyName = "AgentsGetCallBatchCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsCancelCallBatchCartesiaVersion), TypeInfoPropertyName = "AgentsCancelCallBatchCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsRetryCallBatchCartesiaVersion), TypeInfoPropertyName = "AgentsRetryCallBatchCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateAgentWebrtcSessionCartesiaVersion), TypeInfoPropertyName = "CreateAgentWebrtcSessionCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateAgentWebsocketSessionCartesiaVersion), TypeInfoPropertyName = "CreateAgentWebsocketSessionCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsListMetricsCartesiaVersion), TypeInfoPropertyName = "AgentsListMetricsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsCreateMetricCartesiaVersion), TypeInfoPropertyName = "AgentsCreateMetricCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsGetMetricCartesiaVersion), TypeInfoPropertyName = "AgentsGetMetricCartesiaVersion2")]
@@ -213,33 +278,53 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(double?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.Emotion?), TypeInfoPropertyName = "NullableEmotion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigAudioInputNoiseSuppression?), TypeInfoPropertyName = "NullableCreateManagedAgentV1RequestConfigAudioInputNoiseSuppression2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentPrimaryLanguageV1?), TypeInfoPropertyName = "NullableManagedAgentPrimaryLanguageV12")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentInitialMessageInterruptionsV1?), TypeInfoPropertyName = "NullableManagedAgentInitialMessageInterruptionsV12")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.NullableManagedAgentLanguageOrLocale?), TypeInfoPropertyName = "NullableNullableManagedAgentLanguageOrLocale2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentFallbackStrategyV1?), TypeInfoPropertyName = "NullableManagedAgentFallbackStrategyV12")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsEndCallPreToolSpeech?), TypeInfoPropertyName = "NullableCreateManagedAgentV1RequestConfigSystemToolsEndCallPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSendDtmfPreToolSpeech?), TypeInfoPropertyName = "NullableCreateManagedAgentV1RequestConfigSystemToolsSendDtmfPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSkipTurnPreToolSpeech?), TypeInfoPropertyName = "NullableCreateManagedAgentV1RequestConfigSystemToolsSkipTurnPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech?), TypeInfoPropertyName = "NullableCreateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions?), TypeInfoPropertyName = "NullableCreateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech?), TypeInfoPropertyName = "NullableCreateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransferDestinationType?), TypeInfoPropertyName = "NullableCreateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransferDestinationType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AnyOf<string, double?, bool?>?), TypeInfoPropertyName = "NullableAnyOfStringDoubleBoolean2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.NullableManagedAgentLanguageOrLocaleEnum?), TypeInfoPropertyName = "NullableNullableManagedAgentLanguageOrLocaleEnum2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentNormalization?), TypeInfoPropertyName = "NullableManagedAgentNormalization2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentFallbackStrategyV1AutoType?), TypeInfoPropertyName = "NullableManagedAgentFallbackStrategyV1AutoType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentFallbackStrategyV1ExplicitType?), TypeInfoPropertyName = "NullableManagedAgentFallbackStrategyV1ExplicitType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthentication?), TypeInfoPropertyName = "NullableWebhookAuthentication2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AnyOf<string, global::Cartesia.WebhookSecret>?), TypeInfoPropertyName = "NullableAnyOfStringWebhookSecret2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1AudioInputNoiseSuppression?), TypeInfoPropertyName = "NullableManagedAgentConfigV1AudioInputNoiseSuppression2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1EndCallPreToolSpeech?), TypeInfoPropertyName = "NullableManagedAgentSystemToolsV1EndCallPreToolSpeech2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1SendDtmfPreToolSpeech?), TypeInfoPropertyName = "NullableManagedAgentSystemToolsV1SendDtmfPreToolSpeech2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1SkipTurnPreToolSpeech?), TypeInfoPropertyName = "NullableManagedAgentSystemToolsV1SkipTurnPreToolSpeech2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1VoicemailDetectionPreToolSpeech?), TypeInfoPropertyName = "NullableManagedAgentSystemToolsV1VoicemailDetectionPreToolSpeech2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberPreToolSpeech?), TypeInfoPropertyName = "NullableManagedAgentSystemToolsV1TransferToNumberPreToolSpeech2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberTransferDestinationType?), TypeInfoPropertyName = "NullableManagedAgentSystemToolsV1TransferToNumberTransferDestinationType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsEndCallPreToolSpeech?), TypeInfoPropertyName = "NullableManagedAgentConfigV1SystemToolsEndCallPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSendDtmfPreToolSpeech?), TypeInfoPropertyName = "NullableManagedAgentConfigV1SystemToolsSendDtmfPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSkipTurnPreToolSpeech?), TypeInfoPropertyName = "NullableManagedAgentConfigV1SystemToolsSkipTurnPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsVoicemailDetectionPreToolSpeech?), TypeInfoPropertyName = "NullableManagedAgentConfigV1SystemToolsVoicemailDetectionPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSayVerbatimInterruptions?), TypeInfoPropertyName = "NullableManagedAgentConfigV1SystemToolsSayVerbatimInterruptions2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberPreToolSpeech?), TypeInfoPropertyName = "NullableManagedAgentConfigV1SystemToolsTransferToNumberPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberTransferDestinationType?), TypeInfoPropertyName = "NullableManagedAgentConfigV1SystemToolsTransferToNumberTransferDestinationType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationBasicAuthMode?), TypeInfoPropertyName = "NullableWebhookAuthenticationBasicAuthMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationBearerTokenMode?), TypeInfoPropertyName = "NullableWebhookAuthenticationBearerTokenMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookSecretType?), TypeInfoPropertyName = "NullableWebhookSecretType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentPrimaryLanguageV1?), TypeInfoPropertyName = "NullableManagedAgentPrimaryLanguageV12")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.LanguageOrLocale?), TypeInfoPropertyName = "NullableLanguageOrLocale2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationResponse?), TypeInfoPropertyName = "NullableWebhookAuthenticationResponse2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AnyOf<string, global::Cartesia.WebhookSecretResponse>?), TypeInfoPropertyName = "NullableAnyOfStringWebhookSecretResponse2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationResponseBasicAuthMode?), TypeInfoPropertyName = "NullableWebhookAuthenticationResponseBasicAuthMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookAuthenticationResponseBearerTokenMode?), TypeInfoPropertyName = "NullableWebhookAuthenticationResponseBearerTokenMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.WebhookSecretResponseType?), TypeInfoPropertyName = "NullableWebhookSecretResponseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigAudioInputNoiseSuppression?), TypeInfoPropertyName = "NullableUpdateManagedAgentV1RequestConfigAudioInputNoiseSuppression2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsEndCallPreToolSpeech?), TypeInfoPropertyName = "NullableUpdateManagedAgentV1RequestConfigSystemToolsEndCallPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSendDtmfPreToolSpeech?), TypeInfoPropertyName = "NullableUpdateManagedAgentV1RequestConfigSystemToolsSendDtmfPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSkipTurnPreToolSpeech?), TypeInfoPropertyName = "NullableUpdateManagedAgentV1RequestConfigSystemToolsSkipTurnPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech?), TypeInfoPropertyName = "NullableUpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions?), TypeInfoPropertyName = "NullableUpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech?), TypeInfoPropertyName = "NullableUpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransferDestinationType?), TypeInfoPropertyName = "NullableUpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransferDestinationType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.TrafficAllocationAssignmentStrategy?), TypeInfoPropertyName = "NullableTrafficAllocationAssignmentStrategy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(long?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.ManagedAgentModelV1PricingCurrency?), TypeInfoPropertyName = "NullableManagedAgentModelV1PricingCurrency2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentCallTelephonyAccountType?), TypeInfoPropertyName = "NullableAgentCallTelephonyAccountType2")]
@@ -250,6 +335,7 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentCallBatchRequestRegion?), TypeInfoPropertyName = "NullableAgentCallBatchRequestRegion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentCallBatchRegion?), TypeInfoPropertyName = "NullableAgentCallBatchRegion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentCallBatchStatus?), TypeInfoPropertyName = "NullableAgentCallBatchStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.OneOf<string, double?, bool?>?), TypeInfoPropertyName = "NullableOneOfStringDoubleBoolean2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentMetricResultStatus?), TypeInfoPropertyName = "NullableAgentMetricResultStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.PostV1AgentsCartesiaVersion?), TypeInfoPropertyName = "NullablePostV1AgentsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.GetV1AgentsCartesiaVersion?), TypeInfoPropertyName = "NullableGetV1AgentsCartesiaVersion2")]
@@ -258,6 +344,10 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.DeleteV1AgentsByAgentIdCartesiaVersion?), TypeInfoPropertyName = "NullableDeleteV1AgentsByAgentIdCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.GetV1AgentsByAgentIdVersionsCartesiaVersion?), TypeInfoPropertyName = "NullableGetV1AgentsByAgentIdVersionsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.GetV1AgentsByAgentIdVersionsByVersionIdCartesiaVersion?), TypeInfoPropertyName = "NullableGetV1AgentsByAgentIdVersionsByVersionIdCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsGetCurrentTrafficAllocationCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsGetCurrentTrafficAllocationCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsUpdateTrafficAllocationCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsUpdateTrafficAllocationCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsClearTrafficAllocationCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsListTrafficAllocationsCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsListTrafficAllocationsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.GetV1AgentsModelsCartesiaVersion?), TypeInfoPropertyName = "NullableGetV1AgentsModelsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsListCallsCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsListCallsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsCreateOutboundCallCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsCreateOutboundCallCartesiaVersion2")]
@@ -270,6 +360,8 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsGetCallBatchCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsGetCallBatchCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsCancelCallBatchCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsCancelCallBatchCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsRetryCallBatchCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsRetryCallBatchCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateAgentWebrtcSessionCartesiaVersion?), TypeInfoPropertyName = "NullableCreateAgentWebrtcSessionCartesiaVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.CreateAgentWebsocketSessionCartesiaVersion?), TypeInfoPropertyName = "NullableCreateAgentWebsocketSessionCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsListMetricsCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsListMetricsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsCreateMetricCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsCreateMetricCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsGetMetricCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsGetMetricCartesiaVersion2")]
@@ -287,12 +379,18 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsListDeploymentsCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsListDeploymentsCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AgentsGetDeploymentCartesiaVersion?), TypeInfoPropertyName = "NullableAgentsGetDeploymentCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.ManagedAgentLanguageOrLocale>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimMessage>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransfer>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.ManagedAgentToolReferenceV1>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberTransfer>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.ManagedAgentConfigV1SystemToolsSayVerbatimMessage>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberTransfer>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.ManagedAgentSummaryV1>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimMessage>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransfer>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.ManagedAgentVersionV1>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.TrafficAllocationTarget>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.TrafficAllocation>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.ManagedAgentModelV1>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.AgentCall>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Cartesia.AgentTranscript>))]
@@ -356,7 +454,14 @@ namespace Cartesia
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
         public static void AddConverters(global::System.Text.Json.JsonSerializerOptions options)
         {
+            options.Converters.Add(new global::Cartesia.JsonConverters.NullableManagedAgentLanguageOrLocaleJsonConverter());
             options.Converters.Add(new global::Cartesia.JsonConverters.ManagedAgentFallbackStrategyV1JsonConverter());
+            options.Converters.Add(new global::Cartesia.JsonConverters.WebhookAuthenticationJsonConverter());
+            options.Converters.Add(new global::Cartesia.JsonConverters.ManagedAgentPrimaryLanguageV1JsonConverter());
+            options.Converters.Add(new global::Cartesia.JsonConverters.WebhookAuthenticationResponseJsonConverter());
+            options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
+            options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, global::Cartesia.WebhookSecret>());
+            options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, global::Cartesia.WebhookSecretResponse>());
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
@@ -367,7 +472,7 @@ namespace Cartesia
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
-            options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
+            options.Converters.Add(new global::Cartesia.JsonConverters.OneOfJsonConverter<string, double?, bool?>());
             options.Converters.Add(new global::Cartesia.JsonConverters.UnixTimestampJsonConverter());
             options.Converters.Add(new LazyEnumJsonConverterFactory());
         }
@@ -390,7 +495,11 @@ namespace Cartesia
             public override bool CanConvert(global::System.Type typeToConvert)
             {
                 return
-                    typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigAudioInputNoiseSuppression)
+                    typeToConvert == typeof(global::Cartesia.Emotion)
+
+                    || typeToConvert == typeof(global::Cartesia.Emotion?)
+
+                    || typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigAudioInputNoiseSuppression)
 
                     || typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigAudioInputNoiseSuppression?)
 
@@ -410,6 +519,10 @@ namespace Cartesia
 
                     || typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech?)
 
+                    || typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions)
+
+                    || typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions?)
+
                     || typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech)
 
                     || typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech?)
@@ -418,9 +531,17 @@ namespace Cartesia
 
                     || typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransferDestinationType?)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentPrimaryLanguageV1)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentInitialMessageInterruptionsV1)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentPrimaryLanguageV1?)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentInitialMessageInterruptionsV1?)
+
+                    || typeToConvert == typeof(global::Cartesia.NullableManagedAgentLanguageOrLocaleEnum)
+
+                    || typeToConvert == typeof(global::Cartesia.NullableManagedAgentLanguageOrLocaleEnum?)
+
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentLanguageOrLocale)
+
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentLanguageOrLocale?)
 
                     || typeToConvert == typeof(global::Cartesia.ManagedAgentFallbackStrategyV1AutoType)
 
@@ -434,29 +555,65 @@ namespace Cartesia
 
                     || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1AudioInputNoiseSuppression?)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1EndCallPreToolSpeech)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsEndCallPreToolSpeech)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1EndCallPreToolSpeech?)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsEndCallPreToolSpeech?)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1SendDtmfPreToolSpeech)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSendDtmfPreToolSpeech)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1SendDtmfPreToolSpeech?)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSendDtmfPreToolSpeech?)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1SkipTurnPreToolSpeech)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSkipTurnPreToolSpeech)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1SkipTurnPreToolSpeech?)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSkipTurnPreToolSpeech?)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1VoicemailDetectionPreToolSpeech)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsVoicemailDetectionPreToolSpeech)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1VoicemailDetectionPreToolSpeech?)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsVoicemailDetectionPreToolSpeech?)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberPreToolSpeech)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSayVerbatimInterruptions)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberPreToolSpeech?)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSayVerbatimInterruptions?)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberTransferDestinationType)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberPreToolSpeech)
 
-                    || typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberTransferDestinationType?)
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberPreToolSpeech?)
+
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberTransferDestinationType)
+
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberTransferDestinationType?)
+
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentNormalization)
+
+                    || typeToConvert == typeof(global::Cartesia.ManagedAgentNormalization?)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookAuthenticationBasicAuthMode)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookAuthenticationBasicAuthMode?)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookAuthenticationBearerTokenMode)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookAuthenticationBearerTokenMode?)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookSecretType)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookSecretType?)
+
+                    || typeToConvert == typeof(global::Cartesia.LanguageOrLocale)
+
+                    || typeToConvert == typeof(global::Cartesia.LanguageOrLocale?)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookAuthenticationResponseBasicAuthMode)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookAuthenticationResponseBasicAuthMode?)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookAuthenticationResponseBearerTokenMode)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookAuthenticationResponseBearerTokenMode?)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookSecretResponseType)
+
+                    || typeToConvert == typeof(global::Cartesia.WebhookSecretResponseType?)
 
                     || typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigAudioInputNoiseSuppression)
 
@@ -478,6 +635,10 @@ namespace Cartesia
 
                     || typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech?)
 
+                    || typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions)
+
+                    || typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions?)
+
                     || typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech)
 
                     || typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech?)
@@ -485,6 +646,10 @@ namespace Cartesia
                     || typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransferDestinationType)
 
                     || typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransferDestinationType?)
+
+                    || typeToConvert == typeof(global::Cartesia.TrafficAllocationAssignmentStrategy)
+
+                    || typeToConvert == typeof(global::Cartesia.TrafficAllocationAssignmentStrategy?)
 
                     || typeToConvert == typeof(global::Cartesia.ManagedAgentModelV1PricingCurrency)
 
@@ -550,6 +715,22 @@ namespace Cartesia
 
                     || typeToConvert == typeof(global::Cartesia.GetV1AgentsByAgentIdVersionsByVersionIdCartesiaVersion?)
 
+                    || typeToConvert == typeof(global::Cartesia.AgentsGetCurrentTrafficAllocationCartesiaVersion)
+
+                    || typeToConvert == typeof(global::Cartesia.AgentsGetCurrentTrafficAllocationCartesiaVersion?)
+
+                    || typeToConvert == typeof(global::Cartesia.AgentsUpdateTrafficAllocationCartesiaVersion)
+
+                    || typeToConvert == typeof(global::Cartesia.AgentsUpdateTrafficAllocationCartesiaVersion?)
+
+                    || typeToConvert == typeof(global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion)
+
+                    || typeToConvert == typeof(global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion?)
+
+                    || typeToConvert == typeof(global::Cartesia.AgentsListTrafficAllocationsCartesiaVersion)
+
+                    || typeToConvert == typeof(global::Cartesia.AgentsListTrafficAllocationsCartesiaVersion?)
+
                     || typeToConvert == typeof(global::Cartesia.GetV1AgentsModelsCartesiaVersion)
 
                     || typeToConvert == typeof(global::Cartesia.GetV1AgentsModelsCartesiaVersion?)
@@ -597,6 +778,14 @@ namespace Cartesia
                     || typeToConvert == typeof(global::Cartesia.AgentsRetryCallBatchCartesiaVersion)
 
                     || typeToConvert == typeof(global::Cartesia.AgentsRetryCallBatchCartesiaVersion?)
+
+                    || typeToConvert == typeof(global::Cartesia.CreateAgentWebrtcSessionCartesiaVersion)
+
+                    || typeToConvert == typeof(global::Cartesia.CreateAgentWebrtcSessionCartesiaVersion?)
+
+                    || typeToConvert == typeof(global::Cartesia.CreateAgentWebsocketSessionCartesiaVersion)
+
+                    || typeToConvert == typeof(global::Cartesia.CreateAgentWebsocketSessionCartesiaVersion?)
 
                     || typeToConvert == typeof(global::Cartesia.AgentsListMetricsCartesiaVersion)
 
@@ -667,6 +856,16 @@ namespace Cartesia
                 global::System.Type typeToConvert,
                 global::System.Text.Json.JsonSerializerOptions options)
             {
+                if (typeToConvert == typeof(global::Cartesia.Emotion))
+                {
+                    return new global::Cartesia.JsonConverters.EmotionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.Emotion?))
+                {
+                    return new global::Cartesia.JsonConverters.EmotionNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigAudioInputNoiseSuppression))
                 {
                     return new global::Cartesia.JsonConverters.CreateManagedAgentV1RequestConfigAudioInputNoiseSuppressionJsonConverter();
@@ -717,6 +916,16 @@ namespace Cartesia
                     return new global::Cartesia.JsonConverters.CreateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeechNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions))
+                {
+                    return new global::Cartesia.JsonConverters.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptionsJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions?))
+                {
+                    return new global::Cartesia.JsonConverters.CreateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptionsNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::Cartesia.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech))
                 {
                     return new global::Cartesia.JsonConverters.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeechJsonConverter();
@@ -737,14 +946,34 @@ namespace Cartesia
                     return new global::Cartesia.JsonConverters.CreateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransferDestinationTypeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentPrimaryLanguageV1))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentInitialMessageInterruptionsV1))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentPrimaryLanguageV1JsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentInitialMessageInterruptionsV1JsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentPrimaryLanguageV1?))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentInitialMessageInterruptionsV1?))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentPrimaryLanguageV1NullableJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentInitialMessageInterruptionsV1NullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.NullableManagedAgentLanguageOrLocaleEnum))
+                {
+                    return new global::Cartesia.JsonConverters.NullableManagedAgentLanguageOrLocaleEnumJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.NullableManagedAgentLanguageOrLocaleEnum?))
+                {
+                    return new global::Cartesia.JsonConverters.NullableManagedAgentLanguageOrLocaleEnumNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentLanguageOrLocale))
+                {
+                    return new global::Cartesia.JsonConverters.ManagedAgentLanguageOrLocaleJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentLanguageOrLocale?))
+                {
+                    return new global::Cartesia.JsonConverters.ManagedAgentLanguageOrLocaleNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Cartesia.ManagedAgentFallbackStrategyV1AutoType))
@@ -777,64 +1006,154 @@ namespace Cartesia
                     return new global::Cartesia.JsonConverters.ManagedAgentConfigV1AudioInputNoiseSuppressionNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1EndCallPreToolSpeech))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsEndCallPreToolSpeech))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1EndCallPreToolSpeechJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsEndCallPreToolSpeechJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1EndCallPreToolSpeech?))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsEndCallPreToolSpeech?))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1EndCallPreToolSpeechNullableJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsEndCallPreToolSpeechNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1SendDtmfPreToolSpeech))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSendDtmfPreToolSpeech))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1SendDtmfPreToolSpeechJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsSendDtmfPreToolSpeechJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1SendDtmfPreToolSpeech?))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSendDtmfPreToolSpeech?))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1SendDtmfPreToolSpeechNullableJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsSendDtmfPreToolSpeechNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1SkipTurnPreToolSpeech))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSkipTurnPreToolSpeech))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1SkipTurnPreToolSpeechJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsSkipTurnPreToolSpeechJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1SkipTurnPreToolSpeech?))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSkipTurnPreToolSpeech?))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1SkipTurnPreToolSpeechNullableJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsSkipTurnPreToolSpeechNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1VoicemailDetectionPreToolSpeech))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsVoicemailDetectionPreToolSpeech))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1VoicemailDetectionPreToolSpeechJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsVoicemailDetectionPreToolSpeechJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1VoicemailDetectionPreToolSpeech?))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsVoicemailDetectionPreToolSpeech?))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1VoicemailDetectionPreToolSpeechNullableJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsVoicemailDetectionPreToolSpeechNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberPreToolSpeech))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSayVerbatimInterruptions))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1TransferToNumberPreToolSpeechJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsSayVerbatimInterruptionsJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberPreToolSpeech?))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsSayVerbatimInterruptions?))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1TransferToNumberPreToolSpeechNullableJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsSayVerbatimInterruptionsNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberTransferDestinationType))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberPreToolSpeech))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1TransferToNumberTransferDestinationTypeJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsTransferToNumberPreToolSpeechJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.ManagedAgentSystemToolsV1TransferToNumberTransferDestinationType?))
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberPreToolSpeech?))
                 {
-                    return new global::Cartesia.JsonConverters.ManagedAgentSystemToolsV1TransferToNumberTransferDestinationTypeNullableJsonConverter();
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsTransferToNumberPreToolSpeechNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberTransferDestinationType))
+                {
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsTransferToNumberTransferDestinationTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentConfigV1SystemToolsTransferToNumberTransferDestinationType?))
+                {
+                    return new global::Cartesia.JsonConverters.ManagedAgentConfigV1SystemToolsTransferToNumberTransferDestinationTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentNormalization))
+                {
+                    return new global::Cartesia.JsonConverters.ManagedAgentNormalizationJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.ManagedAgentNormalization?))
+                {
+                    return new global::Cartesia.JsonConverters.ManagedAgentNormalizationNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookAuthenticationBasicAuthMode))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookAuthenticationBasicAuthModeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookAuthenticationBasicAuthMode?))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookAuthenticationBasicAuthModeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookAuthenticationBearerTokenMode))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookAuthenticationBearerTokenModeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookAuthenticationBearerTokenMode?))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookAuthenticationBearerTokenModeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookSecretType))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookSecretTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookSecretType?))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookSecretTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.LanguageOrLocale))
+                {
+                    return new global::Cartesia.JsonConverters.LanguageOrLocaleJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.LanguageOrLocale?))
+                {
+                    return new global::Cartesia.JsonConverters.LanguageOrLocaleNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookAuthenticationResponseBasicAuthMode))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookAuthenticationResponseBasicAuthModeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookAuthenticationResponseBasicAuthMode?))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookAuthenticationResponseBasicAuthModeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookAuthenticationResponseBearerTokenMode))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookAuthenticationResponseBearerTokenModeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookAuthenticationResponseBearerTokenMode?))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookAuthenticationResponseBearerTokenModeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookSecretResponseType))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookSecretResponseTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.WebhookSecretResponseType?))
+                {
+                    return new global::Cartesia.JsonConverters.WebhookSecretResponseTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigAudioInputNoiseSuppression))
@@ -887,6 +1206,16 @@ namespace Cartesia
                     return new global::Cartesia.JsonConverters.UpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeechNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions))
+                {
+                    return new global::Cartesia.JsonConverters.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptionsJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptions?))
+                {
+                    return new global::Cartesia.JsonConverters.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatimInterruptionsNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeech))
                 {
                     return new global::Cartesia.JsonConverters.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberPreToolSpeechJsonConverter();
@@ -905,6 +1234,16 @@ namespace Cartesia
                 if (typeToConvert == typeof(global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransferDestinationType?))
                 {
                     return new global::Cartesia.JsonConverters.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumberTransferDestinationTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.TrafficAllocationAssignmentStrategy))
+                {
+                    return new global::Cartesia.JsonConverters.TrafficAllocationAssignmentStrategyJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.TrafficAllocationAssignmentStrategy?))
+                {
+                    return new global::Cartesia.JsonConverters.TrafficAllocationAssignmentStrategyNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Cartesia.ManagedAgentModelV1PricingCurrency))
@@ -1067,6 +1406,46 @@ namespace Cartesia
                     return new global::Cartesia.JsonConverters.GetV1AgentsByAgentIdVersionsByVersionIdCartesiaVersionNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::Cartesia.AgentsGetCurrentTrafficAllocationCartesiaVersion))
+                {
+                    return new global::Cartesia.JsonConverters.AgentsGetCurrentTrafficAllocationCartesiaVersionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.AgentsGetCurrentTrafficAllocationCartesiaVersion?))
+                {
+                    return new global::Cartesia.JsonConverters.AgentsGetCurrentTrafficAllocationCartesiaVersionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.AgentsUpdateTrafficAllocationCartesiaVersion))
+                {
+                    return new global::Cartesia.JsonConverters.AgentsUpdateTrafficAllocationCartesiaVersionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.AgentsUpdateTrafficAllocationCartesiaVersion?))
+                {
+                    return new global::Cartesia.JsonConverters.AgentsUpdateTrafficAllocationCartesiaVersionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion))
+                {
+                    return new global::Cartesia.JsonConverters.AgentsClearTrafficAllocationCartesiaVersionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.AgentsClearTrafficAllocationCartesiaVersion?))
+                {
+                    return new global::Cartesia.JsonConverters.AgentsClearTrafficAllocationCartesiaVersionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.AgentsListTrafficAllocationsCartesiaVersion))
+                {
+                    return new global::Cartesia.JsonConverters.AgentsListTrafficAllocationsCartesiaVersionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.AgentsListTrafficAllocationsCartesiaVersion?))
+                {
+                    return new global::Cartesia.JsonConverters.AgentsListTrafficAllocationsCartesiaVersionNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::Cartesia.GetV1AgentsModelsCartesiaVersion))
                 {
                     return new global::Cartesia.JsonConverters.GetV1AgentsModelsCartesiaVersionJsonConverter();
@@ -1185,6 +1564,26 @@ namespace Cartesia
                 if (typeToConvert == typeof(global::Cartesia.AgentsRetryCallBatchCartesiaVersion?))
                 {
                     return new global::Cartesia.JsonConverters.AgentsRetryCallBatchCartesiaVersionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.CreateAgentWebrtcSessionCartesiaVersion))
+                {
+                    return new global::Cartesia.JsonConverters.CreateAgentWebrtcSessionCartesiaVersionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.CreateAgentWebrtcSessionCartesiaVersion?))
+                {
+                    return new global::Cartesia.JsonConverters.CreateAgentWebrtcSessionCartesiaVersionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.CreateAgentWebsocketSessionCartesiaVersion))
+                {
+                    return new global::Cartesia.JsonConverters.CreateAgentWebsocketSessionCartesiaVersionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Cartesia.CreateAgentWebsocketSessionCartesiaVersion?))
+                {
+                    return new global::Cartesia.JsonConverters.CreateAgentWebsocketSessionCartesiaVersionNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Cartesia.AgentsListMetricsCartesiaVersion))
