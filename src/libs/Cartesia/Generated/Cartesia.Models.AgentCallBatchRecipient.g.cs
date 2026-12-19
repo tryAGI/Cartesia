@@ -43,10 +43,16 @@ namespace Cartesia
         public global::Cartesia.EndReason? EndReason { get; set; }
 
         /// <summary>
-        /// Why the request failed before a call could be placed. Returned in place of `agent_call_id` when the recipient never reached a dial attempt.
+        /// Human-readable reason the request failed before a call could be placed. Returned in place of `agent_call_id` when the recipient never reached a dial attempt.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("error_message")]
         public string? ErrorMessage { get; set; }
+
+        /// <summary>
+        /// Machine-readable reason the request failed before a call could be placed. `missing_dynamic_variables` means the selected agent version's initial message needs a value that the recipient did not supply.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("error_code")]
+        public string? ErrorCode { get; set; }
 
         /// <summary>
         /// When the recipient was queued.
@@ -83,7 +89,10 @@ namespace Cartesia
         /// A machine-readable enum indicating why a call ended.
         /// </param>
         /// <param name="errorMessage">
-        /// Why the request failed before a call could be placed. Returned in place of `agent_call_id` when the recipient never reached a dial attempt.
+        /// Human-readable reason the request failed before a call could be placed. Returned in place of `agent_call_id` when the recipient never reached a dial attempt.
+        /// </param>
+        /// <param name="errorCode">
+        /// Machine-readable reason the request failed before a call could be placed. `missing_dynamic_variables` means the selected agent version's initial message needs a value that the recipient did not supply.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -95,7 +104,8 @@ namespace Cartesia
             global::System.DateTime createdAt,
             string? agentCallId,
             global::Cartesia.EndReason? endReason,
-            string? errorMessage)
+            string? errorMessage,
+            string? errorCode)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.ToNumber = toNumber ?? throw new global::System.ArgumentNullException(nameof(toNumber));
@@ -103,6 +113,7 @@ namespace Cartesia
             this.AgentCallId = agentCallId;
             this.EndReason = endReason;
             this.ErrorMessage = errorMessage;
+            this.ErrorCode = errorCode;
             this.CreatedAt = createdAt;
         }
 

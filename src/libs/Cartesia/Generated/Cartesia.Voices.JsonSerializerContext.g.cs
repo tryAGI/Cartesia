@@ -58,6 +58,7 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AddVoiceAccentsRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Cartesia.AttachVoiceAccent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AttachVoiceAccent), TypeInfoPropertyName = "AttachVoiceAccent2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AttachVoiceAccentEnum), TypeInfoPropertyName = "AttachVoiceAccentEnum2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(byte[]))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.VoicesCloneRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.VoicesCloneRequestAccess), TypeInfoPropertyName = "VoicesCloneRequestAccess2")]
@@ -95,6 +96,7 @@ namespace Cartesia
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.LocalizeVoiceRequestAccessEnum?), TypeInfoPropertyName = "NullableLocalizeVoiceRequestAccessEnum2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.LocalizeVoiceRequestAccessEnumType?), TypeInfoPropertyName = "NullableLocalizeVoiceRequestAccessEnumType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AttachVoiceAccent?), TypeInfoPropertyName = "NullableAttachVoiceAccent2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AttachVoiceAccentEnum?), TypeInfoPropertyName = "NullableAttachVoiceAccentEnum2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.VoicesCloneRequestAccess?), TypeInfoPropertyName = "NullableVoicesCloneRequestAccess2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.VoicesListCartesiaVersion?), TypeInfoPropertyName = "NullableVoicesListCartesiaVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Cartesia.AccentsListCartesiaVersion?), TypeInfoPropertyName = "NullableAccentsListCartesiaVersion2")]
@@ -157,6 +159,7 @@ namespace Cartesia
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
         public static void AddConverters(global::System.Text.Json.JsonSerializerOptions options)
         {
+            options.Converters.Add(new global::Cartesia.JsonConverters.AttachVoiceAccentJsonConverter());
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
@@ -168,6 +171,7 @@ namespace Cartesia
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
             options.Converters.Add(new global::Cartesia.JsonConverters.AnyOfJsonConverter<string, double?, bool?>());
+            options.Converters.Add(new global::Cartesia.JsonConverters.OneOfJsonConverter<string, double?, bool?>());
             #pragma warning disable CS0618 // Converter references a deprecated API model.
             options.Converters.Add(new global::Cartesia.JsonConverters.OneOfJsonConverter<global::Cartesia.UpdateVoiceRequestAccessEnum?, global::Cartesia.UpdateVoiceRequestAccessEnum2>());
             #pragma warning restore CS0618
@@ -252,9 +256,9 @@ namespace Cartesia
 
                     || typeToConvert == typeof(global::Cartesia.LocalizeVoiceAccent?)
 
-                    || typeToConvert == typeof(global::Cartesia.AttachVoiceAccent)
+                    || typeToConvert == typeof(global::Cartesia.AttachVoiceAccentEnum)
 
-                    || typeToConvert == typeof(global::Cartesia.AttachVoiceAccent?)
+                    || typeToConvert == typeof(global::Cartesia.AttachVoiceAccentEnum?)
 
                     || typeToConvert == typeof(global::Cartesia.VoicesCloneRequestAccess)
 
@@ -441,14 +445,14 @@ namespace Cartesia
                     return new global::Cartesia.JsonConverters.LocalizeVoiceAccentNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.AttachVoiceAccent))
+                if (typeToConvert == typeof(global::Cartesia.AttachVoiceAccentEnum))
                 {
-                    return new global::Cartesia.JsonConverters.AttachVoiceAccentJsonConverter();
+                    return new global::Cartesia.JsonConverters.AttachVoiceAccentEnumJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Cartesia.AttachVoiceAccent?))
+                if (typeToConvert == typeof(global::Cartesia.AttachVoiceAccentEnum?))
                 {
-                    return new global::Cartesia.JsonConverters.AttachVoiceAccentNullableJsonConverter();
+                    return new global::Cartesia.JsonConverters.AttachVoiceAccentEnumNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Cartesia.VoicesCloneRequestAccess))

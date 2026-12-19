@@ -33,6 +33,12 @@ namespace Cartesia
         public global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetection? VoicemailDetection { get; set; }
 
         /// <summary>
+        /// Say fixed messages word for word, without the caller being able to interrupt them. The agent says a message by name when its condition is met. Use it for disclosures and consent questions that must be said exactly as written. Omit to keep the current setting or set to `null` to disable this tool.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("say_verbatim")]
+        public global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatim? SayVerbatim { get; set; }
+
+        /// <summary>
         /// Configuration for transferring the call. Omit to keep the current setting or set to `null` to disable this tool.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("transfer_to_number")]
@@ -59,6 +65,9 @@ namespace Cartesia
         /// <param name="voicemailDetection">
         /// Configuration for detecting voicemail. Omit to keep the current setting or set to `null` to disable this tool.
         /// </param>
+        /// <param name="sayVerbatim">
+        /// Say fixed messages word for word, without the caller being able to interrupt them. The agent says a message by name when its condition is met. Use it for disclosures and consent questions that must be said exactly as written. Omit to keep the current setting or set to `null` to disable this tool.
+        /// </param>
         /// <param name="transferToNumber">
         /// Configuration for transferring the call. Omit to keep the current setting or set to `null` to disable this tool.
         /// </param>
@@ -70,12 +79,14 @@ namespace Cartesia
             global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSendDtmf? sendDtmf,
             global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSkipTurn? skipTurn,
             global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetection? voicemailDetection,
+            global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsSayVerbatim? sayVerbatim,
             global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsTransferToNumber? transferToNumber)
         {
             this.EndCall = endCall;
             this.SendDtmf = sendDtmf;
             this.SkipTurn = skipTurn;
             this.VoicemailDetection = voicemailDetection;
+            this.SayVerbatim = sayVerbatim;
             this.TransferToNumber = transferToNumber;
         }
 
