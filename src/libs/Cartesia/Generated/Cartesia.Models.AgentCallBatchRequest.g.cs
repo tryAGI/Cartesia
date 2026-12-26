@@ -34,7 +34,7 @@ namespace Cartesia
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("recipients")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::Cartesia.AgentOutboundCallItem> Recipients { get; set; }
+        public required global::System.Collections.Generic.IList<global::Cartesia.AgentCallBatchRecipientInput> Recipients { get; set; }
 
         /// <summary>
         /// Maximum number of calls from this batch to dial concurrently. Must not exceed the organization's concurrency limit. Omit to default to half of the organization's agent-call concurrency limit, leaving headroom for other calls.
@@ -110,7 +110,7 @@ namespace Cartesia
             string name,
             string agentId,
             string fromNumberId,
-            global::System.Collections.Generic.IList<global::Cartesia.AgentOutboundCallItem> recipients,
+            global::System.Collections.Generic.IList<global::Cartesia.AgentCallBatchRecipientInput> recipients,
             int? targetConcurrencyLimit,
             int? ringingTimeoutSeconds,
             int? maxCallDurationMinutes,

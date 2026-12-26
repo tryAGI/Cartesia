@@ -4,7 +4,7 @@
 namespace Cartesia
 {
     /// <summary>
-    /// Status of the voice. Only active voices are returned in [List Voices](/api-reference/voices/list) by default unless `include_archived=true`.
+    /// Status of the voice.
     /// </summary>
     public enum VoiceStatus
     {

@@ -91,6 +91,10 @@ namespace Cartesia
         /// <summary>
         ///
         /// </summary>
+        CentralCatalan,
+        /// <summary>
+        ///
+        /// </summary>
         CentralTamil,
         /// <summary>
         ///
@@ -123,6 +127,14 @@ namespace Cartesia
         /// <summary>
         ///
         /// </summary>
+        Ecuadorian,
+        /// <summary>
+        ///
+        /// </summary>
+        EgyptianArabic,
+        /// <summary>
+        ///
+        /// </summary>
         EmiratiArabic,
         /// <summary>
         ///
@@ -136,6 +148,10 @@ namespace Cartesia
         ///
         /// </summary>
         GeneralAmerican,
+        /// <summary>
+        ///
+        /// </summary>
+        HongKongCantonese,
         /// <summary>
         ///
         /// </summary>
@@ -160,10 +176,6 @@ namespace Cartesia
         ///
         /// </summary>
         Istanbul,
-        /// <summary>
-        ///
-        /// </summary>
-        Jessore,
         /// <summary>
         ///
         /// </summary>
@@ -211,7 +223,7 @@ namespace Cartesia
         /// <summary>
         ///
         /// </summary>
-        Moldovan,
+        NajdiArabic,
         /// <summary>
         ///
         /// </summary>
@@ -307,6 +319,14 @@ namespace Cartesia
         /// <summary>
         ///
         /// </summary>
+        StandardBasque,
+        /// <summary>
+        ///
+        /// </summary>
+        StandardGalician,
+        /// <summary>
+        ///
+        /// </summary>
         StandardGerman,
         /// <summary>
         ///
@@ -355,7 +375,11 @@ namespace Cartesia
         /// <summary>
         ///
         /// </summary>
-        Urdu,
+        Valencian,
+        /// <summary>
+        ///
+        /// </summary>
+        Welsh,
         /// <summary>
         ///
         /// </summary>
@@ -394,6 +418,7 @@ namespace Cartesia
                 VoiceAccent.CanadianEnglish => "canadian-english",
                 VoiceAccent.CanadianFrench => "canadian-french",
                 VoiceAccent.Castilian => "castilian",
+                VoiceAccent.CentralCatalan => "central-catalan",
                 VoiceAccent.CentralTamil => "central-tamil",
                 VoiceAccent.CentralThai => "central-thai",
                 VoiceAccent.CentralVietnamese => "central-vietnamese",
@@ -402,17 +427,19 @@ namespace Cartesia
                 VoiceAccent.Czech => "czech",
                 VoiceAccent.Danish => "danish",
                 VoiceAccent.Dominican => "dominican",
+                VoiceAccent.Ecuadorian => "ecuadorian",
+                VoiceAccent.EgyptianArabic => "egyptian-arabic",
                 VoiceAccent.EmiratiArabic => "emirati-arabic",
                 VoiceAccent.EuropeanPortuguese => "european-portuguese",
                 VoiceAccent.Finnish => "finnish",
                 VoiceAccent.GeneralAmerican => "general-american",
+                VoiceAccent.HongKongCantonese => "hong-kong-cantonese",
                 VoiceAccent.IndianBengali => "indian-bengali",
                 VoiceAccent.IndianEnglish => "indian-english",
                 VoiceAccent.IndianUrdu => "indian-urdu",
                 VoiceAccent.Irish => "irish",
                 VoiceAccent.Israeli => "israeli",
                 VoiceAccent.Istanbul => "istanbul",
-                VoiceAccent.Jessore => "jessore",
                 VoiceAccent.Khaleeji => "khaleeji",
                 VoiceAccent.Konkani => "konkani",
                 VoiceAccent.Korean => "korean",
@@ -424,7 +451,7 @@ namespace Cartesia
                 VoiceAccent.MiddleEasternArabic => "middle-eastern-arabic",
                 VoiceAccent.MidwesternAmerican => "midwestern-american",
                 VoiceAccent.ModernStandardArabic => "modern-standard-arabic",
-                VoiceAccent.Moldovan => "moldovan",
+                VoiceAccent.NajdiArabic => "najdi-arabic",
                 VoiceAccent.NewYork => "new-york",
                 VoiceAccent.NewZealand => "new-zealand",
                 VoiceAccent.NorthKerala => "north-kerala",
@@ -448,6 +475,8 @@ namespace Cartesia
                 VoiceAccent.SouthernKarnataka => "southern-karnataka",
                 VoiceAccent.SouthernUs => "southern-us",
                 VoiceAccent.SouthernVietnamese => "southern-vietnamese",
+                VoiceAccent.StandardBasque => "standard-basque",
+                VoiceAccent.StandardGalician => "standard-galician",
                 VoiceAccent.StandardGerman => "standard-german",
                 VoiceAccent.StandardHindi => "standard-hindi",
                 VoiceAccent.StandardIndonesian => "standard-indonesian",
@@ -460,7 +489,8 @@ namespace Cartesia
                 VoiceAccent.Telangana => "telangana",
                 VoiceAccent.Thessaloniki => "thessaloniki",
                 VoiceAccent.UnitedStatesSpanish => "united-states-spanish",
-                VoiceAccent.Urdu => "urdu",
+                VoiceAccent.Valencian => "valencian",
+                VoiceAccent.Welsh => "welsh",
                 VoiceAccent.Zagreb => "zagreb",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -492,6 +522,7 @@ namespace Cartesia
                 "canadian-english" => VoiceAccent.CanadianEnglish,
                 "canadian-french" => VoiceAccent.CanadianFrench,
                 "castilian" => VoiceAccent.Castilian,
+                "central-catalan" => VoiceAccent.CentralCatalan,
                 "central-tamil" => VoiceAccent.CentralTamil,
                 "central-thai" => VoiceAccent.CentralThai,
                 "central-vietnamese" => VoiceAccent.CentralVietnamese,
@@ -500,17 +531,19 @@ namespace Cartesia
                 "czech" => VoiceAccent.Czech,
                 "danish" => VoiceAccent.Danish,
                 "dominican" => VoiceAccent.Dominican,
+                "ecuadorian" => VoiceAccent.Ecuadorian,
+                "egyptian-arabic" => VoiceAccent.EgyptianArabic,
                 "emirati-arabic" => VoiceAccent.EmiratiArabic,
                 "european-portuguese" => VoiceAccent.EuropeanPortuguese,
                 "finnish" => VoiceAccent.Finnish,
                 "general-american" => VoiceAccent.GeneralAmerican,
+                "hong-kong-cantonese" => VoiceAccent.HongKongCantonese,
                 "indian-bengali" => VoiceAccent.IndianBengali,
                 "indian-english" => VoiceAccent.IndianEnglish,
                 "indian-urdu" => VoiceAccent.IndianUrdu,
                 "irish" => VoiceAccent.Irish,
                 "israeli" => VoiceAccent.Israeli,
                 "istanbul" => VoiceAccent.Istanbul,
-                "jessore" => VoiceAccent.Jessore,
                 "khaleeji" => VoiceAccent.Khaleeji,
                 "konkani" => VoiceAccent.Konkani,
                 "korean" => VoiceAccent.Korean,
@@ -522,7 +555,7 @@ namespace Cartesia
                 "middle-eastern-arabic" => VoiceAccent.MiddleEasternArabic,
                 "midwestern-american" => VoiceAccent.MidwesternAmerican,
                 "modern-standard-arabic" => VoiceAccent.ModernStandardArabic,
-                "moldovan" => VoiceAccent.Moldovan,
+                "najdi-arabic" => VoiceAccent.NajdiArabic,
                 "new-york" => VoiceAccent.NewYork,
                 "new-zealand" => VoiceAccent.NewZealand,
                 "north-kerala" => VoiceAccent.NorthKerala,
@@ -546,6 +579,8 @@ namespace Cartesia
                 "southern-karnataka" => VoiceAccent.SouthernKarnataka,
                 "southern-us" => VoiceAccent.SouthernUs,
                 "southern-vietnamese" => VoiceAccent.SouthernVietnamese,
+                "standard-basque" => VoiceAccent.StandardBasque,
+                "standard-galician" => VoiceAccent.StandardGalician,
                 "standard-german" => VoiceAccent.StandardGerman,
                 "standard-hindi" => VoiceAccent.StandardHindi,
                 "standard-indonesian" => VoiceAccent.StandardIndonesian,
@@ -558,7 +593,8 @@ namespace Cartesia
                 "telangana" => VoiceAccent.Telangana,
                 "thessaloniki" => VoiceAccent.Thessaloniki,
                 "united-states-spanish" => VoiceAccent.UnitedStatesSpanish,
-                "urdu" => VoiceAccent.Urdu,
+                "valencian" => VoiceAccent.Valencian,
+                "welsh" => VoiceAccent.Welsh,
                 "zagreb" => VoiceAccent.Zagreb,
                 _ => null,
             };
