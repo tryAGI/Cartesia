@@ -109,6 +109,19 @@ namespace Cartesia
         public string? ContextId { get; set; }
 
         /// <summary>
+        /// Request a continuation token in the final `done` event. See [SSE Continuation Tokens](/use-the-api/tts-websocket/contexts#sse-continuation-tokens).<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("include_history")]
+        public bool? IncludeHistory { get; set; }
+
+        /// <summary>
+        /// The opaque `history` token from a previous SSE `done` event for the same model and voice. Supplying a token also requests a new one. If the token is invalid, expired, or bound to a different model or voice, generation starts without prior history.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("history")]
+        public string? History { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -162,6 +175,13 @@ namespace Cartesia
         /// See [Volume, Speed, and Emotion](/build-with-cartesia/capability-guides/volume-speed-emotion) for a guide on this option.
         /// </param>
         /// <param name="contextId"></param>
+        /// <param name="includeHistory">
+        /// Request a continuation token in the final `done` event. See [SSE Continuation Tokens](/use-the-api/tts-websocket/contexts#sse-continuation-tokens).<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="history">
+        /// The opaque `history` token from a previous SSE `done` event for the same model and voice. Supplying a token also requests a new one. If the token is invalid, expired, or bound to a different model or voice, generation starts without prior history.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -179,7 +199,9 @@ namespace Cartesia
             bool? useNormalizedTimestamps,
             string? pronunciationDictId,
             global::Cartesia.GenerationConfig? generationConfig,
-            string? contextId)
+            string? contextId,
+            bool? includeHistory,
+            string? history)
         {
             this.ModelId = modelId;
             this.Transcript = transcript ?? throw new global::System.ArgumentNullException(nameof(transcript));
@@ -195,6 +217,8 @@ namespace Cartesia
             this.PronunciationDictId = pronunciationDictId;
             this.GenerationConfig = generationConfig;
             this.ContextId = contextId;
+            this.IncludeHistory = includeHistory;
+            this.History = history;
         }
 
         /// <summary>

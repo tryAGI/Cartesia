@@ -35,7 +35,6 @@ namespace Cartesia
             ref bool? isOwner,
             ref global::Cartesia.GenderPresentation? gender,
             ref string? language,
-            ref bool? includeArchived,
             global::System.Collections.Generic.IList<global::Cartesia.VoiceExpandOptions>? expand);
         partial void PrepareVoicesListRequest(
             global::System.Net.Http.HttpClient httpClient,
@@ -48,7 +47,6 @@ namespace Cartesia
             bool? isOwner,
             global::Cartesia.GenderPresentation? gender,
             string? language,
-            bool? includeArchived,
             global::System.Collections.Generic.IList<global::Cartesia.VoiceExpandOptions>? expand);
         partial void ProcessVoicesListResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -73,7 +71,6 @@ namespace Cartesia
         /// <param name="isOwner"></param>
         /// <param name="gender"></param>
         /// <param name="language"></param>
-        /// <param name="includeArchived"></param>
         /// <param name="expand"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -87,7 +84,6 @@ namespace Cartesia
             bool? isOwner = default,
             global::Cartesia.GenderPresentation? gender = default,
             string? language = default,
-            bool? includeArchived = default,
             global::System.Collections.Generic.IList<global::Cartesia.VoiceExpandOptions>? expand = default,
             global::Cartesia.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -101,7 +97,6 @@ namespace Cartesia
                 isOwner: isOwner,
                 gender: gender,
                 language: language,
-                includeArchived: includeArchived,
                 expand: expand,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
@@ -123,7 +118,6 @@ namespace Cartesia
         /// <param name="isOwner"></param>
         /// <param name="gender"></param>
         /// <param name="language"></param>
-        /// <param name="includeArchived"></param>
         /// <param name="expand"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -137,7 +131,6 @@ namespace Cartesia
             bool? isOwner = default,
             global::Cartesia.GenderPresentation? gender = default,
             string? language = default,
-            bool? includeArchived = default,
             global::System.Collections.Generic.IList<global::Cartesia.VoiceExpandOptions>? expand = default,
             global::Cartesia.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -154,7 +147,6 @@ namespace Cartesia
                 isOwner: ref isOwner,
                 gender: ref gender,
                 language: ref language,
-                includeArchived: ref includeArchived,
                 expand: expand);
 
 
@@ -191,7 +183,6 @@ namespace Cartesia
                                 .AddOptionalParameter("is_owner", isOwner?.ToString().ToLowerInvariant())
                                 .AddOptionalParameter("gender", gender?.ToValueString())
                                 .AddOptionalParameter("language", language)
-                                .AddOptionalParameter("include_archived", includeArchived?.ToString().ToLowerInvariant())
                                 .AddOptionalParameter("expand[]", expand, selector: static x => x.ToValueString(), delimiter: ",", explode: true)
                                 ;
                             var __path = __pathBuilder.ToString();
@@ -245,7 +236,6 @@ namespace Cartesia
                     isOwner: isOwner,
                     gender: gender,
                     language: language,
-                    includeArchived: includeArchived,
                     expand: expand);
 
                 global::Cartesia.AutoSDKHttpRequestOptions.StampAuthorizationOverride(__httpRequest);
@@ -461,7 +451,7 @@ namespace Cartesia
                                 {
                                     throw global::Cartesia.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -506,7 +496,7 @@ namespace Cartesia
 
                                     throw global::Cartesia.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(

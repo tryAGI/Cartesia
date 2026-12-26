@@ -18,7 +18,6 @@ namespace Cartesia
         /// <param name="isOwner"></param>
         /// <param name="gender"></param>
         /// <param name="language"></param>
-        /// <param name="includeArchived"></param>
         /// <param name="expand"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -32,7 +31,6 @@ namespace Cartesia
             bool? isOwner = default,
             global::Cartesia.GenderPresentation? gender = default,
             string? language = default,
-            bool? includeArchived = default,
             global::System.Collections.Generic.IList<global::Cartesia.VoiceExpandOptions>? expand = default,
             global::Cartesia.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -50,7 +48,6 @@ namespace Cartesia
         /// <param name="isOwner"></param>
         /// <param name="gender"></param>
         /// <param name="language"></param>
-        /// <param name="includeArchived"></param>
         /// <param name="expand"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -64,7 +61,6 @@ namespace Cartesia
             bool? isOwner = default,
             global::Cartesia.GenderPresentation? gender = default,
             string? language = default,
-            bool? includeArchived = default,
             global::System.Collections.Generic.IList<global::Cartesia.VoiceExpandOptions>? expand = default,
             global::Cartesia.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

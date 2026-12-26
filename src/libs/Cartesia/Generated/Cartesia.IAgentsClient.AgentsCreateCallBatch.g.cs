@@ -82,7 +82,7 @@ namespace Cartesia
             string name,
             string agentId,
             string fromNumberId,
-            global::System.Collections.Generic.IList<global::Cartesia.AgentOutboundCallItem> recipients,
+            global::System.Collections.Generic.IList<global::Cartesia.AgentCallBatchRecipientInput> recipients,
             global::Cartesia.AgentsCreateCallBatchCartesiaVersion cartesiaVersion = global::Cartesia.AgentsCreateCallBatchCartesiaVersion.x20260814,
             int? targetConcurrencyLimit = default,
             int? ringingTimeoutSeconds = default,
