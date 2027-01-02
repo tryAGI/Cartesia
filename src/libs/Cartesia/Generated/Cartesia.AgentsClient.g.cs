@@ -41,7 +41,7 @@ namespace Cartesia
         /// </summary>
         public global::System.Text.Json.Serialization.JsonSerializerContext JsonSerializerContext
         {
-            get => JsonSerializerContextProvider?.Value ?? global::Cartesia.AgentsSourceGenerationContext.Default;
+            get => JsonSerializerContextProvider?.Value ?? global::Cartesia.SourceGenerationContext.Default;
             set => JsonSerializerContextProvider = new(() => value);
         }
 

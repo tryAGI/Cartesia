@@ -30,7 +30,7 @@ namespace Cartesia.Realtime.TextToSpeech
         public required bool FlushDone { get; set; }
 
         /// <summary>
-        /// An identifier corresponding to the number of flush commands that have been sent for this context. Starts at 1. This can be used to map chunks of audio to certain transcript submissions.
+        /// An identifier corresponding to the number of flush commands that have been sent for this context. Starts at 0. This can be used to map chunks of audio to certain transcript submissions.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("flush_id")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -67,7 +67,7 @@ namespace Cartesia.Realtime.TextToSpeech
         /// Whether the flush is complete
         /// </param>
         /// <param name="flushId">
-        /// An identifier corresponding to the number of flush commands that have been sent for this context. Starts at 1. This can be used to map chunks of audio to certain transcript submissions.
+        /// An identifier corresponding to the number of flush commands that have been sent for this context. Starts at 0. This can be used to map chunks of audio to certain transcript submissions.
         /// </param>
         /// <param name="statusCode">
         /// HTTP-style status code

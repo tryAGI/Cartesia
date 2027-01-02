@@ -197,7 +197,7 @@ namespace Cartesia
                     {
                         __response = await HttpClient.SendAsync(
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseHeadersRead,
+                completionOption: global::Cartesia.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseHeadersRead),
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                     }
                     catch (global::System.Net.Http.HttpRequestException __exception)
@@ -238,6 +238,26 @@ namespace Cartesia
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Cartesia.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -361,7 +381,7 @@ namespace Cartesia
 
                                 throw global::Cartesia.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -459,6 +479,13 @@ namespace Cartesia
         /// See [Volume, Speed, and Emotion](/build-with-cartesia/capability-guides/volume-speed-emotion) for a guide on this option.
         /// </param>
         /// <param name="contextId"></param>
+        /// <param name="includeHistory">
+        /// Request a continuation token in the final `done` event. See [SSE Continuation Tokens](/use-the-api/tts-websocket/contexts#sse-continuation-tokens).<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="history">
+        /// The opaque `history` token from a previous SSE `done` event for the same model and voice. Supplying a token also requests a new one. If the token is invalid, expired, or bound to a different model or voice, generation starts without prior history.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -478,6 +505,8 @@ namespace Cartesia
             string? pronunciationDictId = default,
             global::Cartesia.GenerationConfig? generationConfig = default,
             string? contextId = default,
+            bool? includeHistory = default,
+            string? history = default,
             global::Cartesia.AutoSDKRequestOptions? requestOptions = default,
             [global::System.Runtime.CompilerServices.EnumeratorCancellation] global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -497,6 +526,8 @@ namespace Cartesia
                 PronunciationDictId = pronunciationDictId,
                 GenerationConfig = generationConfig,
                 ContextId = contextId,
+                IncludeHistory = includeHistory,
+                History = history,
             };
 
             var __enumerable = TtsSseAsync(
