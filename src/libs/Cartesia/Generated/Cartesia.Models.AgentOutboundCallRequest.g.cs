@@ -23,7 +23,8 @@ namespace Cartesia
         public required string AgentId { get; set; }
 
         /// <summary>
-        /// Destinations and optional per-call dynamic variables
+        /// Destinations, each with optional dynamic variables and configuration overrides.<br/>
+        /// If a destination's `config_overrides` are invalid, Cartesia skips that destination and returns the reason in `calls[].error`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("outbound_calls")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -57,7 +58,8 @@ namespace Cartesia
         /// Agent that handles the outbound calls.
         /// </param>
         /// <param name="outboundCalls">
-        /// Destinations and optional per-call dynamic variables
+        /// Destinations, each with optional dynamic variables and configuration overrides.<br/>
+        /// If a destination's `config_overrides` are invalid, Cartesia skips that destination and returns the reason in `calls[].error`.
         /// </param>
         /// <param name="ringingTimeoutSeconds">
         /// Seconds to wait for the callee to answer before giving up. Omit to use  the default (60 seconds).

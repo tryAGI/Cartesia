@@ -15,14 +15,14 @@ namespace Cartesia
         public string? Description { get; set; }
 
         /// <summary>
-        /// Controls whether the agent speaks before using the tool. `auto` lets the agent decide, `force` asks the agent to speak first, and `off` doesn't ask it to.
+        /// For voicemail, `auto` and `off` play the configured message without asking the agent to speak first. `force` asks the agent to speak before the message.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("pre_tool_speech")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Cartesia.JsonConverters.UpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeechJsonConverter))]
         public global::Cartesia.UpdateManagedAgentV1RequestConfigSystemToolsVoicemailDetectionPreToolSpeech? PreToolSpeech { get; set; }
 
         /// <summary>
-        /// Message spoken without interruption before hangup, even when `pre_tool_speech` is `off`. Omit to keep the current message or set to `null` to clear it.
+        /// Message spoken without interruption before hangup. Variables such as `{{name}}` resolve when the agent detects voicemail. The agent skips the message if a variable is missing or the result is blank or exceeds 1,000 characters. Omit to keep the current message or set to `null` to clear it.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("message")]
         public string? Message { get; set; }
@@ -40,10 +40,10 @@ namespace Cartesia
         /// What the tool does and when the agent should use it. Set to `null` to use the default system-optimized description.
         /// </param>
         /// <param name="preToolSpeech">
-        /// Controls whether the agent speaks before using the tool. `auto` lets the agent decide, `force` asks the agent to speak first, and `off` doesn't ask it to.
+        /// For voicemail, `auto` and `off` play the configured message without asking the agent to speak first. `force` asks the agent to speak before the message.
         /// </param>
         /// <param name="message">
-        /// Message spoken without interruption before hangup, even when `pre_tool_speech` is `off`. Omit to keep the current message or set to `null` to clear it.
+        /// Message spoken without interruption before hangup. Variables such as `{{name}}` resolve when the agent detects voicemail. The agent skips the message if a variable is missing or the result is blank or exceeds 1,000 characters. Omit to keep the current message or set to `null` to clear it.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

@@ -1,3 +1,4 @@
+#pragma warning disable CS0618 // Type or member is obsolete
 
 #nullable enable
 
@@ -6,286 +7,289 @@ namespace Cartesia
     /// <summary>
     /// See valid values from [GET /accents](/api-reference/accents/list) where `is_localizable` is `true`
     /// </summary>
-    public enum AttachVoiceAccent
+    public readonly partial struct AttachVoiceAccent : global::System.IEquatable<AttachVoiceAccent>
     {
         /// <summary>
         ///
         /// </summary>
-        Australian,
-        /// <summary>
-        ///
-        /// </summary>
-        BrazilianPortuguese,
-        /// <summary>
-        ///
-        /// </summary>
-        British,
-        /// <summary>
-        ///
-        /// </summary>
-        Bulgarian,
-        /// <summary>
-        ///
-        /// </summary>
-        CanadianFrench,
-        /// <summary>
-        ///
-        /// </summary>
-        Castilian,
-        /// <summary>
-        ///
-        /// </summary>
-        CentralTamil,
-        /// <summary>
-        ///
-        /// </summary>
-        CentralThai,
-        /// <summary>
-        ///
-        /// </summary>
-        Czech,
-        /// <summary>
-        ///
-        /// </summary>
-        Danish,
-        /// <summary>
-        ///
-        /// </summary>
-        EuropeanPortuguese,
-        /// <summary>
-        ///
-        /// </summary>
-        GeneralAmerican,
-        /// <summary>
-        ///
-        /// </summary>
-        IndianEnglish,
-        /// <summary>
-        ///
-        /// </summary>
-        IndianUrdu,
-        /// <summary>
-        ///
-        /// </summary>
-        Israeli,
-        /// <summary>
-        ///
-        /// </summary>
-        Istanbul,
-        /// <summary>
-        ///
-        /// </summary>
-        Konkani,
-        /// <summary>
-        ///
-        /// </summary>
-        Korean,
-        /// <summary>
-        ///
-        /// </summary>
-        Mandarin,
-        /// <summary>
-        ///
-        /// </summary>
-        Manila,
-        /// <summary>
-        ///
-        /// </summary>
-        Mexican,
-        /// <summary>
-        ///
-        /// </summary>
-        ModernStandardArabic,
-        /// <summary>
-        ///
-        /// </summary>
-        NorthKerala,
-        /// <summary>
-        ///
-        /// </summary>
-        Odia,
-        /// <summary>
-        ///
-        /// </summary>
-        Oslo,
-        /// <summary>
-        ///
-        /// </summary>
-        Parisian,
-        /// <summary>
-        ///
-        /// </summary>
-        Parsi,
-        /// <summary>
-        ///
-        /// </summary>
-        Polish,
-        /// <summary>
-        ///
-        /// </summary>
-        Powadhi,
-        /// <summary>
-        ///
-        /// </summary>
-        Randstad,
-        /// <summary>
-        ///
-        /// </summary>
-        Russian,
-        /// <summary>
-        ///
-        /// </summary>
-        Slovak,
-        /// <summary>
-        ///
-        /// </summary>
-        SouthernKarnataka,
-        /// <summary>
-        ///
-        /// </summary>
-        SouthernUs,
-        /// <summary>
-        ///
-        /// </summary>
-        StandardGerman,
-        /// <summary>
-        ///
-        /// </summary>
-        StandardHindi,
-        /// <summary>
-        ///
-        /// </summary>
-        StandardIndonesian,
-        /// <summary>
-        ///
-        /// </summary>
-        StandardItalian,
-        /// <summary>
-        ///
-        /// </summary>
-        StandardJapanese,
-        /// <summary>
-        ///
-        /// </summary>
-        Stockholm,
-        /// <summary>
-        ///
-        /// </summary>
-        TaiwaneseMandarin,
-        /// <summary>
-        ///
-        /// </summary>
-        Telangana,
-    }
+#if NET6_0_OR_GREATER
+        public global::Cartesia.AttachVoiceAccentEnum? Enum { get; init; }
+#else
+        public global::Cartesia.AttachVoiceAccentEnum? Enum { get; }
+#endif
 
-    /// <summary>
-    /// Enum extensions to do fast conversions without the reflection.
-    /// </summary>
-    public static class AttachVoiceAccentExtensions
-    {
         /// <summary>
-        /// Converts an enum to a string.
+        ///
         /// </summary>
-        public static string ToValueString(this AttachVoiceAccent value)
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Enum))]
+#endif
+        public bool IsEnum => Enum != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickEnum(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Cartesia.AttachVoiceAccentEnum? value)
         {
-            return value switch
-            {
-                AttachVoiceAccent.Australian => "australian",
-                AttachVoiceAccent.BrazilianPortuguese => "brazilian-portuguese",
-                AttachVoiceAccent.British => "british",
-                AttachVoiceAccent.Bulgarian => "bulgarian",
-                AttachVoiceAccent.CanadianFrench => "canadian-french",
-                AttachVoiceAccent.Castilian => "castilian",
-                AttachVoiceAccent.CentralTamil => "central-tamil",
-                AttachVoiceAccent.CentralThai => "central-thai",
-                AttachVoiceAccent.Czech => "czech",
-                AttachVoiceAccent.Danish => "danish",
-                AttachVoiceAccent.EuropeanPortuguese => "european-portuguese",
-                AttachVoiceAccent.GeneralAmerican => "general-american",
-                AttachVoiceAccent.IndianEnglish => "indian-english",
-                AttachVoiceAccent.IndianUrdu => "indian-urdu",
-                AttachVoiceAccent.Israeli => "israeli",
-                AttachVoiceAccent.Istanbul => "istanbul",
-                AttachVoiceAccent.Konkani => "konkani",
-                AttachVoiceAccent.Korean => "korean",
-                AttachVoiceAccent.Mandarin => "mandarin",
-                AttachVoiceAccent.Manila => "manila",
-                AttachVoiceAccent.Mexican => "mexican",
-                AttachVoiceAccent.ModernStandardArabic => "modern-standard-arabic",
-                AttachVoiceAccent.NorthKerala => "north-kerala",
-                AttachVoiceAccent.Odia => "odia",
-                AttachVoiceAccent.Oslo => "oslo",
-                AttachVoiceAccent.Parisian => "parisian",
-                AttachVoiceAccent.Parsi => "parsi",
-                AttachVoiceAccent.Polish => "polish",
-                AttachVoiceAccent.Powadhi => "powadhi",
-                AttachVoiceAccent.Randstad => "randstad",
-                AttachVoiceAccent.Russian => "russian",
-                AttachVoiceAccent.Slovak => "slovak",
-                AttachVoiceAccent.SouthernKarnataka => "southern-karnataka",
-                AttachVoiceAccent.SouthernUs => "southern-us",
-                AttachVoiceAccent.StandardGerman => "standard-german",
-                AttachVoiceAccent.StandardHindi => "standard-hindi",
-                AttachVoiceAccent.StandardIndonesian => "standard-indonesian",
-                AttachVoiceAccent.StandardItalian => "standard-italian",
-                AttachVoiceAccent.StandardJapanese => "standard-japanese",
-                AttachVoiceAccent.Stockholm => "stockholm",
-                AttachVoiceAccent.TaiwaneseMandarin => "taiwanese-mandarin",
-                AttachVoiceAccent.Telangana => "telangana",
-                _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
-            };
+            value = Enum;
+            return IsEnum;
         }
+
         /// <summary>
-        /// Converts an string to a enum.
+        ///
         /// </summary>
-        public static AttachVoiceAccent? ToEnum(string value)
+        public global::Cartesia.AttachVoiceAccentEnum PickEnum() => Enum is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Enum' but the value was {ToString()}.");
+
+        /// <summary>
+        /// A valid accent that is not listed above, such as one added recently.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public string? Other { get; init; }
+#else
+        public string? Other { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Other))]
+#endif
+        public bool IsOther => Other != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickOther(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out string? value)
         {
-            return value switch
+            value = Other;
+            return IsOther;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public string PickOther() => Other is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Other' but the value was {ToString()}.");
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator AttachVoiceAccent(global::Cartesia.AttachVoiceAccentEnum value) => new AttachVoiceAccent((global::Cartesia.AttachVoiceAccentEnum?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Cartesia.AttachVoiceAccentEnum?(AttachVoiceAccent @this) => @this.Enum;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public AttachVoiceAccent(global::Cartesia.AttachVoiceAccentEnum? value)
+        {
+            Enum = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static AttachVoiceAccent FromEnum(global::Cartesia.AttachVoiceAccentEnum? value) => new AttachVoiceAccent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator AttachVoiceAccent(string value) => new AttachVoiceAccent((string?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator string?(AttachVoiceAccent @this) => @this.Other;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public AttachVoiceAccent(string? value)
+        {
+            Other = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static AttachVoiceAccent FromOther(string? value) => new AttachVoiceAccent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public AttachVoiceAccent(
+            global::Cartesia.AttachVoiceAccentEnum? @enum,
+            string? other
+            )
+        {
+            Enum = @enum;
+            Other = other;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public object? Object =>
+            Other as object ??
+            Enum as object
+            ;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public override string? ToString() =>
+            Enum?.ToValueString() ??
+            Other?.ToString()
+            ;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool Validate()
+        {
+            return IsEnum || IsOther;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public TResult? Match<TResult>(
+            global::System.Func<global::Cartesia.AttachVoiceAccentEnum?, TResult>? @enum = null,
+            global::System.Func<string, TResult>? other = null,
+            bool validate = true)
+        {
+            if (validate)
             {
-                "australian" => AttachVoiceAccent.Australian,
-                "brazilian-portuguese" => AttachVoiceAccent.BrazilianPortuguese,
-                "british" => AttachVoiceAccent.British,
-                "bulgarian" => AttachVoiceAccent.Bulgarian,
-                "canadian-french" => AttachVoiceAccent.CanadianFrench,
-                "castilian" => AttachVoiceAccent.Castilian,
-                "central-tamil" => AttachVoiceAccent.CentralTamil,
-                "central-thai" => AttachVoiceAccent.CentralThai,
-                "czech" => AttachVoiceAccent.Czech,
-                "danish" => AttachVoiceAccent.Danish,
-                "european-portuguese" => AttachVoiceAccent.EuropeanPortuguese,
-                "general-american" => AttachVoiceAccent.GeneralAmerican,
-                "indian-english" => AttachVoiceAccent.IndianEnglish,
-                "indian-urdu" => AttachVoiceAccent.IndianUrdu,
-                "israeli" => AttachVoiceAccent.Israeli,
-                "istanbul" => AttachVoiceAccent.Istanbul,
-                "konkani" => AttachVoiceAccent.Konkani,
-                "korean" => AttachVoiceAccent.Korean,
-                "mandarin" => AttachVoiceAccent.Mandarin,
-                "manila" => AttachVoiceAccent.Manila,
-                "mexican" => AttachVoiceAccent.Mexican,
-                "modern-standard-arabic" => AttachVoiceAccent.ModernStandardArabic,
-                "north-kerala" => AttachVoiceAccent.NorthKerala,
-                "odia" => AttachVoiceAccent.Odia,
-                "oslo" => AttachVoiceAccent.Oslo,
-                "parisian" => AttachVoiceAccent.Parisian,
-                "parsi" => AttachVoiceAccent.Parsi,
-                "polish" => AttachVoiceAccent.Polish,
-                "powadhi" => AttachVoiceAccent.Powadhi,
-                "randstad" => AttachVoiceAccent.Randstad,
-                "russian" => AttachVoiceAccent.Russian,
-                "slovak" => AttachVoiceAccent.Slovak,
-                "southern-karnataka" => AttachVoiceAccent.SouthernKarnataka,
-                "southern-us" => AttachVoiceAccent.SouthernUs,
-                "standard-german" => AttachVoiceAccent.StandardGerman,
-                "standard-hindi" => AttachVoiceAccent.StandardHindi,
-                "standard-indonesian" => AttachVoiceAccent.StandardIndonesian,
-                "standard-italian" => AttachVoiceAccent.StandardItalian,
-                "standard-japanese" => AttachVoiceAccent.StandardJapanese,
-                "stockholm" => AttachVoiceAccent.Stockholm,
-                "taiwanese-mandarin" => AttachVoiceAccent.TaiwaneseMandarin,
-                "telangana" => AttachVoiceAccent.Telangana,
-                _ => null,
+                Validate();
+            }
+
+            if (Enum is { } __value0 && @enum != null)
+            {
+                return @enum(__value0);
+            }
+            else if (Other is { } __value1 && other != null)
+            {
+                return other(__value1);
+            }
+
+            return default(TResult);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public void Match(
+            global::System.Action<global::Cartesia.AttachVoiceAccentEnum?>? @enum = null,
+
+            global::System.Action<string>? other = null,
+            bool validate = true)
+        {
+            if (validate)
+            {
+                Validate();
+            }
+
+            if (Enum is { } __value0)
+            {
+                @enum?.Invoke(__value0);
+            }
+            else if (Other is { } __value1)
+            {
+                other?.Invoke(__value1);
+            }
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public void Switch(
+            global::System.Action<global::Cartesia.AttachVoiceAccentEnum?>? @enum = null,
+            global::System.Action<string>? other = null,
+            bool validate = true)
+        {
+            if (validate)
+            {
+                Validate();
+            }
+
+            if (Enum is { } __value0)
+            {
+                @enum?.Invoke(__value0);
+            }
+            else if (Other is { } __value1)
+            {
+                other?.Invoke(__value1);
+            }
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public override int GetHashCode()
+        {
+            var fields = new object?[]
+            {
+                Enum,
+                typeof(global::Cartesia.AttachVoiceAccentEnum),
+                Other,
+                typeof(string),
             };
+            const int offset = unchecked((int)2166136261);
+            const int prime = 16777619;
+            static int HashCodeAggregator(int hashCode, object? value) => value == null
+                ? (hashCode ^ 0) * prime
+                : (hashCode ^ value.GetHashCode()) * prime;
+
+            return global::System.Linq.Enumerable.Aggregate(fields, offset, HashCodeAggregator);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool Equals(AttachVoiceAccent other)
+        {
+            return
+                global::System.Collections.Generic.EqualityComparer<global::Cartesia.AttachVoiceAccentEnum?>.Default.Equals(Enum, other.Enum) &&
+                global::System.Collections.Generic.EqualityComparer<string?>.Default.Equals(Other, other.Other)
+                ;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static bool operator ==(AttachVoiceAccent obj1, AttachVoiceAccent obj2)
+        {
+            return global::System.Collections.Generic.EqualityComparer<AttachVoiceAccent>.Default.Equals(obj1, obj2);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static bool operator !=(AttachVoiceAccent obj1, AttachVoiceAccent obj2)
+        {
+            return !(obj1 == obj2);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public override bool Equals(object? obj)
+        {
+            return obj is AttachVoiceAccent o && Equals(o);
         }
     }
 }

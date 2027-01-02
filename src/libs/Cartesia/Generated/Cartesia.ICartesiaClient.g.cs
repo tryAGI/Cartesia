@@ -52,6 +52,11 @@ namespace Cartesia
         /// <summary>
         ///
         /// </summary>
+        public AgentWebhooksClient AgentWebhooks { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
         public AgentsClient Agents { get; }
 
         /// <summary>
@@ -138,6 +143,11 @@ namespace Cartesia
         ///
         /// </summary>
         public VoicesClient Voices { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public WatermarkingClient Watermarking { get; }
 
     }
 }

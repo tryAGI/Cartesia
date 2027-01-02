@@ -67,6 +67,10 @@ namespace Cartesia
         /// <summary>
         ///
         /// </summary>
+        InitiationWebhookFailed,
+        /// <summary>
+        ///
+        /// </summary>
         MaxDuration,
         /// <summary>
         ///
@@ -104,6 +108,7 @@ namespace Cartesia
                 EndReason.DialNoAnswer => "dial_no_answer",
                 EndReason.DialTimeout => "dial_timeout",
                 EndReason.Error => "error",
+                EndReason.InitiationWebhookFailed => "initiation_webhook_failed",
                 EndReason.MaxDuration => "max_duration",
                 EndReason.NetworkError => "network_error",
                 EndReason.VoicemailDetected => "voicemail_detected",
@@ -131,6 +136,7 @@ namespace Cartesia
                 "dial_no_answer" => EndReason.DialNoAnswer,
                 "dial_timeout" => EndReason.DialTimeout,
                 "error" => EndReason.Error,
+                "initiation_webhook_failed" => EndReason.InitiationWebhookFailed,
                 "max_duration" => EndReason.MaxDuration,
                 "network_error" => EndReason.NetworkError,
                 "voicemail_detected" => EndReason.VoicemailDetected,

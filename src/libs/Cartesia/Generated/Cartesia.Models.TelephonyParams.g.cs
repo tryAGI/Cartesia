@@ -9,13 +9,13 @@ namespace Cartesia
     public sealed partial class TelephonyParams
     {
         /// <summary>
-        /// The phone number of the caller. Present for phone calls; omitted for websocket connections.
+        /// The called number. On an inbound call, your agent's number. Present for phone calls; omitted for WebSocket connections.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("to")]
         public string? To { get; set; }
 
         /// <summary>
-        /// The phone number of the agent. Present for phone calls; omitted for websocket connections.
+        /// The calling number. On an outbound call, your agent's number. Present for phone calls; omitted for WebSocket connections.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("from")]
         public string? From { get; set; }
@@ -61,10 +61,10 @@ namespace Cartesia
         /// Initializes a new instance of the <see cref="TelephonyParams" /> class.
         /// </summary>
         /// <param name="to">
-        /// The phone number of the caller. Present for phone calls; omitted for websocket connections.
+        /// The called number. On an inbound call, your agent's number. Present for phone calls; omitted for WebSocket connections.
         /// </param>
         /// <param name="from">
-        /// The phone number of the agent. Present for phone calls; omitted for websocket connections.
+        /// The calling number. On an outbound call, your agent's number. Present for phone calls; omitted for WebSocket connections.
         /// </param>
         /// <param name="callSid">
         /// The SID of the telephony call from the provider.
